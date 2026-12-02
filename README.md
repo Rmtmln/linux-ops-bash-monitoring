@@ -54,6 +54,26 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
    Jika menggunakan Git:
    ```bash
    git clone <url-repositori-kelompok> linux-ops-bash
-   cd linux-ops-bash
-   unzip linux-ops-bash
+   ```
+2. **Pindah ke Directtory Tersebut **   
+   ```bash
+   cd linux-ops-bash-monitoring```
+
+3. **Pastikan Install seluruh utilitas sistem yang di butuhkan**
+   Jika Belum dapat ikuti instalasi utilitas yang di butuhkan di bawah ini:
+   ```bash
+   sudo apt update 
+   sudo apt install -y coreutils procps iproute ncurses-bin curl
+   ```
+
+4. **Beri hak akses eksekusi +x pada script utama**
+   ```bash
+   chmod +x src/monitor.sh ```
+ 
+5. **(Opsional) Pemanggilan Global Via symlink**
+   Jika Ingin script dapat di panggil dr direktori mana saja dapat kasih symlink di syntax berikut:
+   ```bash
+   sudo ln -sf "$(pwd)/src/monitor.sh" /usr/local/bin/linuxMonitoring```
+   
+
   
