@@ -17,7 +17,6 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
 - [Cara Penggunaan](#cara-penggunaan)
 - [Struktur Direktori Proyek](#struktur-direktori-proyek)
 - [Skenario Pengujian](#skenario-pengujian)
-- [Anggota Kelompok 1](#anggota-kelompok-1)
 - [Pemecahan Masalah (Troubleshooting)](#pemecahan-masalah-troubleshooting)
 
 ---
@@ -129,34 +128,3 @@ linux-ops-bash/
 
 ---
 
-## Skenario Pengujian
-
-Pengujian fungsionalitas sistem didokumentasikan pada `tests/test_matrix.md` dengan bukti visual di folder `evidence/`:
-
-| ID | Skenario Uji | Langkah Simulasi | Hasil yang Diharapkan |
-| :--- | :--- | :--- | :--- |
-| **T01** | Monitoring Sistem Normal | Jalankan `./src/monitor.sh` tanpa argumen | Metrik OS tampil *real-time* tanpa kedip; bagian HTTP menampilkan `(Tidak ada target URL yang dipantau)` |
-| **T02** | Multi-Target Layanan Aktif | Aktifkan 2 server HTTP lokal (`8081` & `8082`), lalu jalankan script dengan kedua URL | Kedua target berstatus `STATUS: OK (HTTP 200)` dan port terdeteksi di tabel `LISTEN` |
-| **T03** | Simulasi Kegagalan (*Fault*) | Matikan salah satu layanan HTTP saat monitoring berlangsung | Status target yang dimatikan berubah menjadi `STATUS: DOWN (tidak dapat terhubung)` dalam ≤ 3 detik |
-| **T04** | Simulasi Pemulihan (*Recovery*) | Jalankan kembali layanan HTTP yang sebelumnya dimatikan | Status target otomatis kembali menjadi `STATUS: OK (HTTP 200)` dan terekam di file `logs/` |
-
----
-
-## Anggota Kelompok 1
-
-| No | Nama Lengkap | NIM | Peran & Tanggung Jawab |
-| :--- | :--- | :--- | :--- |
-| 1 | [Nama Anggota 1] | [NIM 1] | Arsitektur Script & Integrasi Mekanisme OS |
-| 2 | [Nama Anggota 2] | [NIM 2] | Pengujian Skenario (T01–T04) & Pengumpulan Bukti |
-| 3 | [Nama Anggota 3] | [NIM 3] | Penyusunan Laporan Teknis & Slide Presentasi |
-
----
-
-## Pemecahan Masalah (Troubleshooting)
-
-- **Garis pembatas (`===` / `---`) terpotong atau turun ke baris baru:**  
-  Perlebar jendela terminal minimal hingga **82 kolom** atau perkecil ukuran font terminal (`Ctrl` + `-`).
-- **Target layanan lokal selalu berstatus `DOWN` padahal server sudah berjalan:**  
-  Pastikan layanan web terikat (*bind*) pada alamat IP yang sesuai (`127.0.0.1` atau `0.0.0.0`) dan nomor port-nya cocok dengan argumen URL yang dimasukkan.
-- **Error `Permission denied` saat menjalankan `./src/monitor.sh`:**  
-  Jalankan kembali perintah `chmod +x src/monitor.sh` untuk memberikan hak akses eksekusi.
