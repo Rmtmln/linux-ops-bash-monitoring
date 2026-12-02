@@ -54,25 +54,109 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
    Jika menggunakan Git:
    ```bash
    git clone <url-repositori-kelompok> linux-ops-bash
+   cd linux-ops-bash
    ```
-2. **Pindah ke Directtory Tersebut**   
+   Jika menggunakan file arsip `.zip`:
    ```bash
-   cd linux-ops-bash-monitoring```
+   unzip linux-ops-bash.zip
+   cd linux-ops-bash
+   ```
 
-3. **Pastikan Install seluruh utilitas sistem yang di butuhkan**
-   Jika Belum dapat ikuti instalasi utilitas yang di butuhkan di bawah ini:
+2. **Instalasi Dependensi Paket (Debian / Ubuntu)**
+   Pastikan seluruh utilitas sistem yang dibutuhkan telah terpasang:
    ```bash
-   sudo apt update 
-   sudo apt install -y coreutils procps iproute ncurses-bin curl```
+   sudo apt update
+   sudo apt install -y bash coreutils procps iproute2 ncurses-bin curl
+   ```
 
-4. **Beri hak akses eksekusi +x pada script utama**
+3. **Konfigurasi Izin Eksekusi**
+   Berikan hak akses eksekusi (`+x`) pada script utama:
    ```bash
-   chmod +x src/monitor.sh```
- 
-5. **(Opsional) Pemanggilan Global Via symlink**
-   Jika Ingin script dapat di panggil dr direktori mana saja dapat kasih symlink di syntax berikut:
-   ```bash
-   sudo ln -sf "$(pwd)/src/monitor.sh" /usr/local/bin/linuxMonitoring```
-   
+   chmod +x src/monitor.sh
+   ```
 
-  
+4. **(Opsional) Instalasi Global via Symlink**
+   Agar script dapat dijalankan dari direktori mana saja tanpa mengetik jalur lengkap:
+   ```bash
+   sudo ln -sf "$(pwd)/src/monitor.sh" /usr/local/bin/linux-monitor
+   ```
+   *(Berkat pelacakan `readlink -f` di dalam script, file log akan tetap tersimpan rapi di folder `logs/` milik direktori proyek meskipun dipanggil lewat perintah global `linux-monitor`).*
+
+---
+
+## Cara Penggunaan
+
+### 1. Monitoring Sistem Saja (Tanpa Target HTTP)
+Jalankan dari direktori akar proyek:
+```bash
+./src/monitor.sh
+```
+*(Atau ketik `linux-monitor` jika Anda memasang symlink global pada langkah instalasi ke-4).*
+
+### 2. Monitoring Sistem + Satu Target HTTP
+```bash
+./src/monitor.sh [http://127.0.0.1:8081](http://127.0.0.1:8081)
+```
+
+### 3. Monitoring Sistem + Multi-Target HTTP
+Masukkan beberapa URL target dipisahkan dengan spasi:
+```bash
+./src/monitor.sh [http://127.0.0.1:8081](http://127.0.0.1:8081) [http://127.0.0.1:8082](http://127.0.0.1:8082)
+```
+
+### 4. Menghentikan Program
+Tekan kombinasi tombol **`Ctrl + C`**. Program akan menangkap sinyal interupsi (`SIGINT`) melalui `trap`, mengembalikan kursor dan tampilan terminal ke kondisi semula, serta menutup sesi pemantauan dengan aman.
+
+---
+
+## Struktur Direktori Proyek
+
+```text
+linux-ops-bash/
+├── src/
+│   └── monitor.sh               # Script utama monitoring sistem & layanan HTTP
+├── logs/
+│   └── monitor_YYYY-MM-DD.log   # File log otomatis hasil pemantauan (dibuat saat runtime)
+├── tests/
+│   └── test_matrix.md           # Matriks skenario pengujian (T01–T04)
+├── evidence/                    # Bukti tangkapan layar & log hasil pengujian
+├── docs/
+│   ├── laporan.docx             # Laporan teknis proyek akhir
+│   └── presentasi.pptx          # Slide presentasi demo
+├── kontribusi.md                # Catatan pembagian kerja & kontribusi anggota
+└── README.md                    # Dokumentasi utama proyek
+```
+
+---
+
+## Skenario Pengujian
+
+Pengujian fungsionalitas sistem didokumentasikan pada `tests/test_matrix.md` dengan bukti visual di folder `evidence/`:
+
+| ID | Skenario Uji | Langkah Simulasi | Hasil yang Diharapkan |
+| :--- | :--- | :--- | :--- |
+| **T01** | Monitoring Sistem Normal | Jalankan `./src/monitor.sh` tanpa argumen | Metrik OS tampil *real-time* tanpa kedip; bagian HTTP menampilkan `(Tidak ada target URL yang dipantau)` |
+| **T02** | Multi-Target Layanan Aktif | Aktifkan 2 server HTTP lokal (`8081` & `8082`), lalu jalankan script dengan kedua URL | Kedua target berstatus `STATUS: OK (HTTP 200)` dan port terdeteksi di tabel `LISTEN` |
+| **T03** | Simulasi Kegagalan (*Fault*) | Matikan salah satu layanan HTTP saat monitoring berlangsung | Status target yang dimatikan berubah menjadi `STATUS: DOWN (tidak dapat terhubung)` dalam ≤ 3 detik |
+| **T04** | Simulasi Pemulihan (*Recovery*) | Jalankan kembali layanan HTTP yang sebelumnya dimatikan | Status target otomatis kembali menjadi `STATUS: OK (HTTP 200)` dan terekam di file `logs/` |
+
+---
+
+## Anggota Kelompok 1
+
+| No | Nama Lengkap | NIM | Peran & Tanggung Jawab |
+| :--- | :--- | :--- | :--- |
+| 1 | [Nama Anggota 1] | [NIM 1] | Arsitektur Script & Integrasi Mekanisme OS |
+| 2 | [Nama Anggota 2] | [NIM 2] | Pengujian Skenario (T01–T04) & Pengumpulan Bukti |
+| 3 | [Nama Anggota 3] | [NIM 3] | Penyusunan Laporan Teknis & Slide Presentasi |
+
+---
+
+## Pemecahan Masalah (Troubleshooting)
+
+- **Garis pembatas (`===` / `---`) terpotong atau turun ke baris baru:**  
+  Perlebar jendela terminal minimal hingga **82 kolom** atau perkecil ukuran font terminal (`Ctrl` + `-`).
+- **Target layanan lokal selalu berstatus `DOWN` padahal server sudah berjalan:**  
+  Pastikan layanan web terikat (*bind*) pada alamat IP yang sesuai (`127.0.0.1` atau `0.0.0.0`) dan nomor port-nya cocok dengan argumen URL yang dimasukkan.
+- **Error `Permission denied` saat menjalankan `./src/monitor.sh`:**  
+  Jalankan kembali perintah `chmod +x src/monitor.sh` untuk memberikan hak akses eksekusi.
