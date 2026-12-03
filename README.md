@@ -64,11 +64,6 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
    cd linux-ops-bash
    ```
 
-<<<<<<< HEAD
-2. **Instalasi Dependensi Paket (Debian / Ubuntu)**
-   Pastikan seluruh utilitas sistem yang dibutuhkan telah terpasang:
-   ```bash
-=======
 2. **Verifikasi Utilitas Sistem (Tanpa `sudo`)**
    Pastikan seluruh perintah sistem yang dibutuhkan sudah tersedia di perangkat:
    ```bash
@@ -76,7 +71,6 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
    ```
    *(Opsional — hanya pada perangkat pribadi jika ada paket yang belum terpasang):*
    ```bash
->>>>>>> b128099 (change bbrp)
    sudo apt update
    sudo apt install -y bash coreutils procps iproute2 ncurses-bin curl
    ```
@@ -88,11 +82,7 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
    ```
 
 4. **(Opsional) Instalasi Global via Symlink**
-<<<<<<< HEAD
-   Agar script dapat dijalankan dari direktori mana saja tanpa mengetik jalur lengkap:
-=======
    Agar script dapat dijalankan dari direktori mana saja pada perangkat pribadi tanpa mengetik jalur lengkap:
->>>>>>> b128099 (change bbrp)
    ```bash
    sudo ln -sf "$(pwd)/src/monitor.sh" /usr/local/bin/linux-monitor
    ```
@@ -102,28 +92,6 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
 
 ## Cara Penggunaan
 
-<<<<<<< HEAD
-### 1. Monitoring Sistem Saja (Tanpa Target HTTP)
-Jalankan dari direktori akar proyek:
-```bash
-./src/monitor.sh
-```
-*(Atau ketik `linux-monitor` jika Anda memasang symlink global pada langkah instalasi ke-4).*
-
-### 2. Monitoring Sistem + Satu Target HTTP
-```bash
-./src/monitor.sh [http://127.0.0.1:8081](http://127.0.0.1:8081)
-```
-
-### 3. Monitoring Sistem + Multi-Target HTTP
-Masukkan beberapa URL target dipisahkan dengan spasi:
-```bash
-./src/monitor.sh [http://127.0.0.1:8081](http://127.0.0.1:8081) [http://127.0.0.1:8082](http://127.0.0.1:8082)
-```
-
-### 4. Menghentikan Program
-Tekan kombinasi tombol **`Ctrl + C`**. Program akan menangkap sinyal interupsi (`SIGINT`) melalui `trap`, mengembalikan kursor dan tampilan terminal ke kondisi semula, serta menutup sesi pemantauan dengan aman.
-=======
 ### 1. (Opsional) Menyalakan Layanan HTTP Uji Lokal (Terminal A)
 Untuk skenario *health-check* mandiri, jalankan server HTTP lokal Python pada `127.0.0.1` (bukan `0.0.0.0`):
 ```bash
@@ -161,7 +129,6 @@ tail -n 45 logs/monitor_$(date +%F).log
 ### Konfigurasi
 - `INTERVAL=2` di [src/monitor.sh](src/monitor.sh) mengatur jeda pembaruan layar terminal (dalam detik).
 - `LOG_INTERVAL=10` di [src/monitor.sh](src/monitor.sh) mengatur jeda penulisan snapshot ke file log (dalam detik).
->>>>>>> b128099 (change bbrp)
 
 ---
 
@@ -179,17 +146,11 @@ linux-ops-bash/
 ├── docs/
 │   ├── laporan.docx             # Laporan teknis proyek akhir
 │   └── presentasi.pptx          # Slide presentasi demo
-<<<<<<< HEAD
-├── kontribusi.md                # Catatan pembagian kerja & kontribusi anggota
-=======
-├── KONTRIBUSI.md                # Catatan pembagian kerja & kontribusi anggota
->>>>>>> b128099 (change bbrp)
+├── CONTRIBUTE.md                # Catatan pembagian kerja & kontribusi anggota
 └── README.md                    # Dokumentasi utama proyek
 ```
 
 ---
-<<<<<<< HEAD
-=======
 
 ## Skenario Pengujian
 
@@ -217,13 +178,6 @@ Pengujian minimum mencakup kondisi normal, gagal, pemulihan, dan *edge case* (de
 
 ---
 
-## Known Issues & Catatan Keamanan
-
-- **Pertumbuhan ukuran file log:** Penulisan log sudah dibatasi setiap `LOG_INTERVAL=10` detik dengan format ringkas ke `logs/monitor_YYYY-MM-DD.log`, namun jika dibiarkan berjalan sangat lama ukuran file tetap akan bertambah. Untuk pengumpulan bukti, gunakan potongan log yang sudah disanitasi.
-- **Interpretasi metrik:** Nilai `load average` pada `uptime` dan `%CPU` pada `ps` merupakan statistik proses/beban sistem, bukan persentase penggunaan CPU total secara langsung. Respons `HTTP 200` juga hanya memvalidasi respons endpoint, belum menjamin logika internal aplikasi.
-- **Praktik keamanan demo:** Jalankan alur utama sebagai pengguna biasa (tanpa `root`/`sudo`), gunakan `--bind 127.0.0.1` (bukan `0.0.0.0`) untuk server uji lokal, dan pastikan tidak ada token, password, atau data pribadi di dalam file log maupun *screenshot*.
-
----
 
 ## Anggota Kelompok 1
 
@@ -234,5 +188,4 @@ Detail peran, aktivitas, dan refleksi individu dicatat pada [KONTRIBUSI.md](KONT
 | 1  | *(Isi nama anggota 1)* | *(NIM)* | *(Peran)* |
 | 2  | *(Isi nama anggota 2)* | *(NIM)* | *(Peran)* |
 | 3  | *(Isi nama anggota 3)* | *(NIM)* | *(Peran)* |
->>>>>>> b128099 (change bbrp)
 
