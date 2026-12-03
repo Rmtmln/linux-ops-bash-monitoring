@@ -55,7 +55,7 @@ Program pemantauan sumber daya sistem operasi Linux dan ketersediaan layanan HTT
 1. **Kloning Repositori atau Ekstrak Arsip Proyek**
    Jika menggunakan Git:
    ```bash
-   git clone <url-repositori-kelompok> linux-ops-bash
+   git clone https://github.com/Rmtmln/linux-ops-bash-monitoring.git linux-ops-bash
    cd linux-ops-bash
    ```
    Jika menggunakan file arsip `.zip`:
