@@ -17,17 +17,17 @@
 ## Lampiran Screenshot
 
 ### T01 — Server Aktif & Status OK
-![T01 Server & Curl](../evidence/T01_server_curl.png)
-![T01 Monitor OK](../evidence/T01_monitor_ok.png)
+![T01 Server & Curl](../evidence/T01_TestCurl.png.png)
+![T01 Monitor OK](../evidence/T01_TestMonitorSh.png)
 
 ### T02 — Log Bertambah Bertimestamp
-![T02 Log Append](../evidence/T02_log_append.png)
+![T02 Log Append](../evidence/T02_Log_Append.png)
 
 ### T03 — Server Mati (`STATUS: DOWN`)
-![T03 Monitor DOWN](../evidence/T03_monitor_down.png)
+![T03 Monitor DOWN](../evidence/T03_MonitorDown.png)
 
 ### T04 — Server Hidup Kembali (`STATUS: OK`)
-![T04 Monitor Recovery](../evidence/T04_monitor_recovery.png)
+![T04 Monitor Recovery](../evidence/T04_Monitor_Recovery.png)
 
 ### T05 — Endpoint Tidak Ada (`STATUS: WARNING`)
-![T05 Monitor Warning 404](../evidence/T05_monitor_warning_404.png)
+![T05 Monitor Warning 404](../evidence/T05_warning404.png)
