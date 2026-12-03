@@ -98,31 +98,37 @@ Untuk skenario *health-check* mandiri, jalankan server HTTP lokal Python pada `1
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-### 2. Monitoring Sistem Saja (Tanpa Target HTTP)
+### 2. (Opsional) Anda dapat menggunakan script startExampleSite.sh untuk pengujian (Terminal A)
+ini nanti script akan meminta alamat ip yang ingin di bind dan juga port:
+```bash
+./startExampleSite.sh
+```
+
+### 3. Monitoring Sistem Saja (Tanpa Target HTTP)
 Jalankan dari direktori akar proyek (Terminal B):
 ```bash
 ./src/monitor.sh
 ```
 *(Atau ketik `linux-monitor` jika Anda memasang symlink global pada langkah persiapan ke-4).*
 
-### 3. Monitoring Sistem + Satu Target HTTP
+### 4. Monitoring Sistem + Satu Target HTTP
 ```bash
 ./src/monitor.sh http://127.0.0.1:8080
 ```
 
-### 4. Monitoring Sistem + Multi-Target HTTP
+### 5. Monitoring Sistem + Multi-Target HTTP
 Masukkan beberapa URL target dipisahkan dengan spasi:
 ```bash
 ./src/monitor.sh http://127.0.0.1:8080 http://127.0.0.1:8081
 ```
 
-### 5. Memeriksa Log Hasil Pemantauan
+### 6. Memeriksa Log Hasil Pemantauan
 ```bash
 ls -lh logs/
 tail -n 45 logs/monitor_$(date +%F).log
 ```
 
-### 6. Menghentikan Program & Layanan
+### 7. Menghentikan Program & Layanan
 - **Menghentikan `monitor.sh`:** Tekan **`Ctrl + C`**. Program akan menangkap sinyal interupsi (`SIGINT`) melalui `trap`, mengembalikan kursor (`tput cnorm`) dan tampilan terminal (`tput rmcup`) ke kondisi semula, lalu keluar dengan aman.
 - **Menghentikan server HTTP lokal:** Tekan **`Ctrl + C`** di terminal tempat server HTTP berjalan.
 
