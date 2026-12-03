@@ -17,7 +17,8 @@
 ## Lampiran Screenshot
 
 ### T01 — Server Aktif & Status OK
-![T01 Server & Curl](../evidence/T01_TestCurl.png.png)
+![T01 Server & Curl](../evidence/T01_TestCurl.png)
+![T01 ss -lnt](../evidence/T01_TestSsLNT.png)
 ![T01 Monitor OK](../evidence/T01_TestMonitorSh.png)
 
 ### T02 — Log Bertambah Bertimestamp
