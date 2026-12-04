@@ -27,25 +27,13 @@ Setiap anggota berkontribusi dalam proses pengembangan proyek melalui beberapa a
 | 6. | Dokumentasi | Menyusun laporan, menyimpan bukti pengujian, dan melengkapi dokumentasi proyek. |
 | 7. | Evaluasi | Menganalisis hasil pengujian serta mengevaluasi fungsi program. |
 
-### 3. Aktivitas dan Riwayat Commit
-
-Riwayat commit digunakan untuk mencatat perubahan yang dilakukan selama proses pengembangan proyek. Setiap anggota dapat menambahkan aktivitas sesuai dengan perubahan yang telah dilakukan pada repositori GitHub.
-
-| No. | Nama Anggota | Aktivitas/Perubahan | Commit/Referensi |
-|---|---|---|---|
-| 1. | Abid Rahmat Maulana | [Isi aktivitas] | [Hash/link commit] |
-| 2. | Dwiki Novaturrahman | [Isi aktivitas] | [Hash/link commit] |
-| 3. | Lu'lu'ah Nafisa | [Isi aktivitas] | [Hash/link commit] |
-| 4. | Muhammad Izaz Laudza | [Isi aktivitas] | [Hash/link commit] |
-| 5. | Nadia Ma'rufah | [Isi aktivitas] | [Hash/link commit] |
-
-### 4. Refleksi Individu
+### 3. Refleksi Individu
 
 Setiap anggota memperoleh pengalaman dalam memahami dan menerapkan konsep sistem operasi Linux melalui pengembangan program monitoring. Proyek ini memberikan pemahaman mengenai penggunaan Bash Script, pengelolaan proses, pemantauan memori dan penyimpanan, pemeriksaan jaringan, serta pengujian layanan HTTP.
 
 Selain itu, pengerjaan proyek secara berkelompok membantu meningkatkan kemampuan bekerja sama, membagi tugas, menyelesaikan permasalahan, dan menyusun dokumentasi teknis.
 
-### 5. Penutup
+### 4. Penutup
 
 Seluruh anggota kelompok berpartisipasi dalam proses pengembangan proyek Linux System & HTTP Service Monitor, mulai dari tahap perencanaan, implementasi, pengujian, hingga dokumentasi. Pembagian tugas dan riwayat aktivitas digunakan sebagai bentuk dokumentasi kontribusi masing-masing anggota dalam penyelesaian proyek.
 :::
