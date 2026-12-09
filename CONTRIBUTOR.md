@@ -7,11 +7,11 @@ Dokumen ini berisi pembagian tugas, kontribusi, aktivitas pengembangan, dan refl
 
 | No. | Nama | NIM | Kontribusi |
 |---|---|---|---|
-| 1. | Abid Rahmat Maulana | 26xxxxxxxx | Pengembangan program monitoring sistem menggunakan Bash Script. |
-| 2. | Dwiki Novaturrahman | 26xxxxxxxx | Pengembangan dan pengujian server HTTP lokal serta integrasi dengan program monitoring. |
-| 3. | Lu'lu'ah Nafisa | 26xxxxxxx | Penyusunan dokumentasi proyek dan laporan praktikum. |
-| 4. | Muhammad Izaz Laudza | 26xxxxxxx | Pengujian fungsi program, pemeriksaan hasil monitoring, dan analisis sistem. |
-| 5. | Nadia Ma'rufah | 26xxxxxx | Penyusunan dokumentasi pengujian, pengumpulan bukti, dan evaluasi proyek. |
+| 1. | Abid Rahmat Maulana | 2607411058 | Pengembangan program monitoring sistem menggunakan Bash Script. |
+| 2. | Dwiki Novaturrahman | 2607411079 | Pengembangan dan pengujian server HTTP lokal serta integrasi dengan program monitoring. |
+| 3. | Lu'lu'ah Nafisa | 2607411003 | Penyusunan dokumentasi proyek dan laporan praktikum. |
+| 4. | Muhammad Izaz Laudza | 2607411026 | Pengujian fungsi program, pemeriksaan hasil monitoring, dan analisis sistem. |
+| 5. | Nadia Ma'rufah | 2607411021 | Penyusunan dokumentasi pengujian, pengumpulan bukti, dan evaluasi proyek. |
 
 ### 2. Rincian Aktivitas Pengembangan
 
